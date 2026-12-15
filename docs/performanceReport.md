@@ -1,10 +1,10 @@
 1. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({})`
+- 🧪 **Query**: `db.restaurants.find({}, { _id: 0 })`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 664
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## ✅ No significant issues detected
 
@@ -44,11 +44,11 @@
 
 5. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx" })`
+- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx" }, { _id: 0 })`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 54
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## 🚨 Performance Issues
 
@@ -58,21 +58,21 @@
 
 6. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx" }).limit(5)`
+- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx" }, { _id: 0 }).limit(5)`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 5
-- 🔍 **Documents examined**: 55
+- 🔍 **Documents examined**: 59
 - 🛠️ **Execution stage**: LIMIT
 
 ## 🚨 Performance Issues
 
 ### ⚠️ High Priority Issues
-- ⚠️ Examined 55 docs to return 5 (ratio 11.0:1)
+- ⚠️ Examined 59 docs to return 5 (ratio 11.8:1)
 
 
 7. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx" }).skip(5).limit(5)`
+- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx" }, { _id: 0 }).skip(5).limit(5)`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 5
 - 🔍 **Documents examined**: 154
@@ -86,16 +86,13 @@
 
 8. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ "grades.score": { $gt: 90 } })`
+- 🧪 **Query**: `db.restaurants.find({ "grades.score": { $gt: 90 } }, { _id: 0 })`
 - ⏱️ **Execution time**: 1 ms
 - 📚 **Documents returned**: 2
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## 🚨 Performance Issues
-
-### 🔥 Critical Issues
-- 🚨 Full collection scan detected where index could be used
 
 ### ⚠️ High Priority Issues
 - ⚠️ Examined 664 docs to return 2 (ratio 332.0:1)
@@ -112,11 +109,11 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 9. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ grades: { $elemMatch: { score: { $gt: 80, $lt: 100 } } } })`
-- ⏱️ **Execution time**: 0 ms
+- 🧪 **Query**: `db.restaurants.find({ grades: { $elemMatch: { score: { $gt: 80, $lt: 100 } } } }, { _id: 0 })`
+- ⏱️ **Execution time**: 1 ms
 - 📚 **Documents returned**: 1
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## 🚨 Performance Issues
 
@@ -126,27 +123,24 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 10. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ "location.coordinates.0": { $lt: -95.754168 } })`
+- 🧪 **Query**: `db.restaurants.find({ "location.coordinates.0": { $lt: -95.754168 } }, { _id: 0 })`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 0
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## ✅ No significant issues detected
 
 
 11. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ $and: [ { cuisine: { $ne: "American" } }, { "grades.score": { $gt: 70 } }, { "location.coordinates.0": { $lt: -65.754168 } } ] })`
+- 🧪 **Query**: `db.restaurants.find({ $and: [ { cuisine: { $ne: "American" } }, { "grades.score": { $gt: 70 } }, { "location.coordinates.0": { $lt: -65.754168 } } ] }, { _id: 0 })`
 - ⏱️ **Execution time**: 1 ms
 - 📚 **Documents returned**: 1
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## 🚨 Performance Issues
-
-### 🔥 Critical Issues
-- 🚨 Full collection scan detected where index could be used
 
 ### ⚠️ High Priority Issues
 - ⚠️ Examined 664 docs to return 1 (ratio 664.0:1)
@@ -163,16 +157,13 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 12. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ cuisine: { $ne: "American" }, "grades.score": { $gt: 70 }, "location.coordinates.0": { $lt: -65.754168 } })`
+- 🧪 **Query**: `db.restaurants.find({ cuisine: { $ne: "American" }, "grades.score": { $gt: 70 }, "location.coordinates.0": { $lt: -65.754168 } }, { _id: 0 })`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 1
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## 🚨 Performance Issues
-
-### 🔥 Critical Issues
-- 🚨 Full collection scan detected where index could be used
 
 ### ⚠️ High Priority Issues
 - ⚠️ Examined 664 docs to return 1 (ratio 664.0:1)
@@ -189,7 +180,7 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 13. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ cuisine: { $ne: "American" }, "grades.grade": "A", borough: { $ne: "Brooklyn" } }).sort({ cuisine: -1 })`
+- 🧪 **Query**: `db.restaurants.find({ cuisine: { $ne: "American" }, "grades.grade": "A", borough: { $ne: "Brooklyn" } }, { _id: 0 }).sort({ cuisine: -1 })`
 - ⏱️ **Execution time**: 1 ms
 - 📚 **Documents returned**: 318
 - 🔍 **Documents examined**: 664
@@ -215,7 +206,7 @@ db.restaurants.createIndex({ grades.score: 1 });
 15. ## 📊 Query Performance Report
 
 - 🧪 **Query**: `db.restaurants.find( { name: { $regex: /ces$/ } }, { _id: 0, restaurant_id: 1, name: 1, borough: 1, cuisine: 1 } )`
-- ⏱️ **Execution time**: 1 ms
+- ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 2
 - 🔍 **Documents examined**: 664
 - 🛠️ **Execution stage**: PROJECTION_SIMPLE
@@ -242,11 +233,11 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 17. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx", cuisine: { $in: ["American", "Chinese"] } })`
+- 🧪 **Query**: `db.restaurants.find({ borough: "Bronx", cuisine: { $in: ["American", "Chinese"] } }, { _id: 0 })`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 22
 - 🔍 **Documents examined**: 664
-- 🛠️ **Execution stage**: COLLSCAN
+- 🛠️ **Execution stage**: PROJECTION_SIMPLE
 
 ## 🚨 Performance Issues
 
@@ -351,8 +342,8 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 25. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({}).sort({ name: 1 })`
-- ⏱️ **Execution time**: 0 ms
+- 🧪 **Query**: `db.restaurants.find({}, { _id: 0 }).sort({ name: 1 })`
+- ⏱️ **Execution time**: 1 ms
 - 📚 **Documents returned**: 664
 - 🔍 **Documents examined**: 664
 - 🛠️ **Execution stage**: SORT
@@ -362,7 +353,7 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 26. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({}).sort({ name: -1 })`
+- 🧪 **Query**: `db.restaurants.find({}, { _id: 0 }).sort({ name: -1 })`
 - ⏱️ **Execution time**: 0 ms
 - 📚 **Documents returned**: 664
 - 🔍 **Documents examined**: 664
@@ -373,7 +364,7 @@ db.restaurants.createIndex({ grades.score: 1 });
 
 27. ## 📊 Query Performance Report
 
-- 🧪 **Query**: `db.restaurants.find({}).sort({ cuisine: 1, borough: -1 })`
+- 🧪 **Query**: `db.restaurants.find({}, { _id: 0 }).sort({ cuisine: 1, borough: -1 })`
 - ⏱️ **Execution time**: 1 ms
 - 📚 **Documents returned**: 664
 - 🔍 **Documents examined**: 664
@@ -462,7 +453,7 @@ db.restaurants.createIndex({ grades.score: 1 });
 32. ## 📊 Query Performance Report
 
 - 🧪 **Query**: `db.restaurants.find( { grades: { $elemMatch: { score: { $gt: 80, $lt: 100 } } } }, { _id: 0, restaurant_id: 1, name: 1, grades: 1 } )`
-- ⏱️ **Execution time**: 0 ms
+- ⏱️ **Execution time**: 1 ms
 - 📚 **Documents returned**: 1
 - 🔍 **Documents examined**: 664
 - 🛠️ **Execution stage**: PROJECTION_SIMPLE
