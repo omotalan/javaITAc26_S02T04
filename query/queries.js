@@ -1,5 +1,5 @@
 // 1. Mostrar tots els documents en la col·lecció Restaurants.
-db.restaurants.find({});
+db.restaurants.find({}, { _id: 0 });
 
 // 2. Mostrar el restaurant_id i name per tots els documents en la col·lecció Restaurants.
 db.restaurants.find({}, { _id: 0, restaurant_id: 1, name: 1 });
@@ -11,31 +11,31 @@ db.restaurants.find({}, { _id: 0, restaurant_id: 1, name: 1, borough: 1, cuisine
 db.restaurants.find({}, { _id: 0, restaurant_id: 1, name: 1, borough: 1, "address.zipcode": 1 });
 
 // 5. Mostrar tots els restaurants que estan en el Bronx.
-db.restaurants.find({ borough: "Bronx" });
+db.restaurants.find({ borough: "Bronx" }, { _id: 0 });
 
 // 6. Mostrar els primers 5 restaurants que estan en el Bronx.
-db.restaurants.find({ borough: "Bronx" }).limit(5);
+db.restaurants.find({ borough: "Bronx" }, { _id: 0 }).limit(5);
 
 // 7. Mostrar el pròxims 5 restaurants després de saltar els primers 5 del Bronx.
-db.restaurants.find({ borough: "Bronx" }).skip(5).limit(5);
+db.restaurants.find({ borough: "Bronx" }, { _id: 0 }).skip(5).limit(5);
 
 // 8. Trobar els restaurants amb un score de més de 90.
-db.restaurants.find({ "grades.score": { $gt: 90 } });
+db.restaurants.find({ "grades.score": { $gt: 90 } }, { _id: 0 });
 
 // 9. Trobar els restaurants amb un score de més de 80 però menys que 100.
-db.restaurants.find({ grades: { $elemMatch: { score: { $gt: 80, $lt: 100 } } } });
+db.restaurants.find({ grades: { $elemMatch: { score: { $gt: 80, $lt: 100 } } } }, { _id: 0 });
 
 // 10. Trobar els restaurants amb longitud menor que -95.754168.
-db.restaurants.find({ "location.coordinates.0": { $lt: -95.754168 } });
+db.restaurants.find({ "location.coordinates.0": { $lt: -95.754168 } }, { _id: 0 });
 
 // 11. Trobar restaurants que no preparen 'American', amb qualificació > 70 i longitud < -65.754168.
-db.restaurants.find({ $and: [ { cuisine: { $ne: "American" } }, { "grades.score": { $gt: 70 } }, { "location.coordinates.0": { $lt: -65.754168 } } ] });
+db.restaurants.find({ $and: [ { cuisine: { $ne: "American" } }, { "grades.score": { $gt: 70 } }, { "location.coordinates.0": { $lt: -65.754168 } } ] }, { _id: 0 });
 
 // 12. El mateix que l'anterior però sense usar operador $and.
-db.restaurants.find({ cuisine: { $ne: "American" }, "grades.score": { $gt: 70 }, "location.coordinates.0": { $lt: -65.754168 } });
+db.restaurants.find({ cuisine: { $ne: "American" }, "grades.score": { $gt: 70 }, "location.coordinates.0": { $lt: -65.754168 } }, { _id: 0 });
 
 // 13. Trobar restaurants que no són 'American', grau 'A', i no són de Brooklyn. Ordenats per cuisine descendent.
-db.restaurants.find({ cuisine: { $ne: "American" }, "grades.grade": "A", borough: { $ne: "Brooklyn" } }).sort({ cuisine: -1 });
+db.restaurants.find({ cuisine: { $ne: "American" }, "grades.grade": "A", borough: { $ne: "Brooklyn" } }, { _id: 0 }).sort({ cuisine: -1 });
 
 // 14. Trobar restaurant_id, name, borough i cuisine on el nom comença amb 'Wil'.
 db.restaurants.find( { name: { $regex: /^Wil/ } }, { _id: 0, restaurant_id: 1, name: 1, borough: 1, cuisine: 1 } );
@@ -47,7 +47,7 @@ db.restaurants.find( { name: { $regex: /ces$/ } }, { _id: 0, restaurant_id: 1, n
 db.restaurants.find( { name: { $regex: /Reg/ } }, { _id: 0, restaurant_id: 1, name: 1, borough: 1, cuisine: 1 } );
 
 // 17. Trobar restaurants del Bronx que preparen cuina americana o xinesa.
-db.restaurants.find({ borough: "Bronx", cuisine: { $in: ["American", "Chinese"] } });
+db.restaurants.find({ borough: "Bronx", cuisine: { $in: ["American", "Chinese"] } }, { _id: 0 });
 
 // 18. Trobar restaurant_id, name, borough i cuisine per a Staten Island, Queens, Bronx o Brooklyn.
 db.restaurants.find( { borough: { $in: ["Staten Island", "Queens", "Bronx", "Brooklyn"] } }, { _id: 0, restaurant_id: 1, name: 1, borough: 1, cuisine: 1 } );
@@ -71,13 +71,13 @@ db.restaurants.find( { "grades.1.grade": "A", "grades.1.score": 9, "grades.1.dat
 db.restaurants.find( { location: { $nearSphere: { $geometry: { type: "Point", coordinates: [-74, 40.7] }, $maxDistance: 5000 } } }, { _id: 0, restaurant_id: 1, name: 1, "address.street": 1, "address.zipcode": 1, "location.coordinates": 1 } );
 
 // 25. Ordenar els noms dels restaurants en ordre ascendent, mostrant totes les columnes.
-db.restaurants.find({}).sort({ name: 1 });
+db.restaurants.find({}, { _id: 0 }).sort({ name: 1 });
 
 // 26. Ordenar els noms dels restaurants en ordre descendent, mostrant totes les columnes.
-db.restaurants.find({}).sort({ name: -1 });
+db.restaurants.find({}, { _id: 0 }).sort({ name: -1 });
 
 // 27. Ordenar cuisine ascendent i borough descendent.
-db.restaurants.find({}).sort({ cuisine: 1, borough: -1 });
+db.restaurants.find({}, { _id: 0 }).sort({ cuisine: 1, borough: -1 });
 
 // 28. Mostrar direccions que no contenen el carrer.
 db.restaurants.find( { "address.street": { $exists: false } }, { _id: 0, name: 1, address: 1 } );
